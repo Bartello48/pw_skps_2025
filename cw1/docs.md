@@ -14,7 +14,8 @@ Pełna konfiguracja systemu znajduje sie w pliku .config_initramfs
 
 W celu zbudowaniu systemu z systemme plików ext2 poleceniem <mark style="background-color: #87fffd">make raspberrypi4_64_defconfig</mark> wybralismy podstawową konfigurację. Następnie poleceniem <mark style="background-color: #87fffd">make menuconfig</mark> włączyliśmy menu konfiguracyjne i dokonalismy następujących zmian:
 - toolchain ustawiliśmy na external
-
+- cofnęliśmy zmiany z pierwszej budowy systemu
+- ustawiliśmy format systemu plików na ext2
 
 Pełna konfiguracja systemu znajduje sie w pliku .config_ext2
 
@@ -24,13 +25,13 @@ Po poprawnym podłączeniu komponentów rozpoczęliśmy nasłuchiwanie na porcie
 
 # Wgranie zbudowanego obrazu na RPI4
 
-Uruchomiliśmy python server używając komendy <mark style="background-color: #87fffd">pytohn3 -m http.server</mark>. Przy pomocy polecenia <mark style="background-color: #87fffd">mount /dev/mmcblk0p1 /mnt</mark> zamontowaliśmy partycję 1 karty w katalogu mnt. Za pomocą servera przenieśliśmy wymagane pliki stworzone przez Buildroot na partycję 1 dyskietki do katalogu /user.
+Uruchomiliśmy python server używając komendy <mark style="background-color: #87fffd">pytohn3 -m http.server</mark> na komputerze. Przy pomocy polecenia <mark style="background-color: #87fffd">mount /dev/mmcblk0p1 /mnt</mark> zamontowaliśmy partycję 1 karty w katalogu mnt na RPI4. Za pomocą polecenia wget przenieśliśmy wymagane pliki stworzone przez Buildroot na partycję 1 dyskietki do katalogu /user.
 
 # Uruchomienie wgranego obrazu
 
 Aby uruchomić obraz wykonaliśmy komendę reboot i przy włączaniu RPi4 przytrzymaliśmy przycisk SW4 aby zamiast systemu ratunkowego uruchomić nasz wgrany system.
 
-## initramfs
+## Ramdysk
 W celu sprawdzenia działania systemu plików w ramdysku zastosowaliśmy poniższe polecenia:
 ``` 
 # pwd
@@ -48,7 +49,7 @@ Nastepnie po ponownym uruchomieniu systemu folder zniknął:
 # 
 ```
 
-## ext2
+## Ext2
 Obraz Image jest mniejszy ze względu na fakt, iż w tym przypadku system plików nie jest wgrywany do RAMu, przez co nie ma potrzeby jego odwzorowania w obrazie systemu. 
 
 W tym przypadku użylismy komendy <mark style="background-color: #87fffd">dd if=rootfs.ext2 of=/dev/mmcblk0p2 bs=4096</mark>, aby podpiąć system plików.
