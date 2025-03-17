@@ -5,9 +5,9 @@ width = 0.4
 max_value = 2
 time = np.linspace(0, 10, 1000, False)
 swap_point = 0
-start_freq = 30
+start_freq = 3
 current_freq = start_freq
-target = 300
+target = 30
 current_state = 0
 values = []
 
@@ -23,8 +23,8 @@ for val in time:
 
     values.append(current_state)
 
-
-plt.plot(time, values)
+plt.figure(figsize=(12, 4), dpi=200)
+plt.plot(time, values, linewidth=0.3)
 plt.title("Changing frequency")
 plt.ylabel("Value")
 plt.xlabel("Time")
