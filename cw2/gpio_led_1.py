@@ -2,7 +2,7 @@
 import gpio4
 import time
 
-gpio27 = gpio4.Sysfs(27)
+gpio27 = gpio4.SysfsGPIO(27)
 gpio27.export = True
 gpio27.direction = 'low'
 for _ in range(10):
