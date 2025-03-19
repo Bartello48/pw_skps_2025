@@ -24,4 +24,5 @@ while t1-t0 < 10:
             swap_point += zero_time
         else:
             swap_point += current_width/freq
+    gpio27.value = current_state
 gpio27.export = False
