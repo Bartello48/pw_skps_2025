@@ -1,4 +1,5 @@
 ## Zainstalwanie OpenWRT
+
 Ze strony <a href = "https://downloads.openwrt.org/releases/23.05.3/targets/bcm27xx/bcm2711/openwrt-23.05.3-bcm27xx-bcm2711-rpi-4-ext4-factory.img.gz">OpenWRT</a> pobraliśmy system, a po uruchomieniu urządzenia loopback przepisaliśmy obraz systemu na 2 partycję dyskietki. Po utworzeniu potrzebnych katalogów przkopiowaliśmy potrzebne pliki i powiększyliśmy rozmiar dysku.
 
 ``` bash
@@ -21,7 +22,7 @@ popraez zakomentowanie sekcji device oraz zmianę device sekcji interfejsu lan n
 - gpiod-tools
 - gpio4
 
-## Obsłuyga
+## Obsługa gpio
 
 Przetestowaliśmy obsługę diody na maszynie. Aby przygotować obsługę wykożysaliśmy następujące komendy:
 ``` bash
@@ -31,3 +32,23 @@ echo out > /sys/class/gpio/gpio27/direction
 echo 1 > /sys/class/gpio/gpio27/value
 echo 0 > /sys/class/gpio/gpio27/value
 ```
+
+następnie rozwiązaliśmy cztery zadania:
+
+### Rozwiązaina zadań 1-3
+
+Rozwiązania tych zadań znajdują się w plikach źródłowych o odpowiednich nazwach.
+
+- gpio_led_1.py
+- gpio_led_2.py
+- gpio_in.py
+
+
+### program który będzie generował kolejne tony gamy c-dur w 2 oktawach
+
+Schemat połączenia płytki:
+
+![schemat połączenia płytki](image.png)
+
+Rozwiązanie zadania przy użyciu PWM znajduje sie w pliku gpio_snd.py
+
