@@ -3,13 +3,25 @@ import gpio4
 import time
 import numpy as np
 
-pwm = gpio4.SysfsPWM(27)
-pwm.frequency = 1250
-pwm.percantage = 0
-pwm.polarity = "inversed"
-pwm.enable = True
+width = 0
+max_value = 1
+swap_point = 0
+freq = 1250
+target = 30
+current_state = 0
+
+gpio27 = gpio4.SysfsGPIO(27)
+gpio27.export = True
+gpio27.direction = 'low'
 t0 = time.time()
-t_start = t0
-t1 = t0
-while t1 - t0 < 10:
-    pwm.percantage = int(100*np.sin((t1-t0)/20 * np.pi))
+t1 = time.time()
+while t1-t0 < 10:
+    current_width = np.sin((t1-t0)/20 * np.pi)
+    if swap_point < t1-t0:
+        current_state = np.abs(current_state - max_value)
+        if current_state == 0:
+            zero_time = (1-current_width)/freq
+            swap_point += zero_time
+        else:
+            swap_point += current_width/freq
+gpio27.export = False
