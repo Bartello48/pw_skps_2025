@@ -5,6 +5,7 @@ freqs = [261, 293, 329, 349, 391, 440, 493, 523, 587, 659, 698, 783, 880, 987]
 
 width = 0.5
 swap_point = 0
+current_state = 0
 
 gpio20 = gpio4.SysfsGPIO(20)
 gpio20.export = True
@@ -26,3 +27,5 @@ for freq in freqs:
         t1 = time.time()
     current_state = 0
     gpio20.value = current_state
+    swap_point = 0
+gpio20.export = False
