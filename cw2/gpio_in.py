@@ -13,5 +13,6 @@ while time.time() - t0 < 20:
         gpio27.value = 1 if gpio27.value == 0 else 0
         while gpio18.value == 0:
             pass
+gpio27.value = 0
 gpio18.export = False
 gpio27.export = False
