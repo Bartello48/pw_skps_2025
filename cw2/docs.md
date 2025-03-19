@@ -36,6 +36,8 @@ echo 1 > /sys/class/gpio/gpio27/value
 echo 0 > /sys/class/gpio/gpio27/value
 ```
 
+Powyższe komendy zapisaliśmy także jako skrypt shellowy w pliku `dioda.bash`
+
 ### Rozwiązaina zadań 1-3
 
 Rozwiązania tych zadań znajdują się w plikach źródłowych o odpowiednich nazwach.
