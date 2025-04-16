@@ -19,9 +19,19 @@ files = [
     ],
     [
         "./test_3_4/1e6_l/cli_0.txt"
-    ]
+    ],
+    [
+        "./test_5/war_1/cli_0.txt",
+        "./test_5/war_1/cli_1.txt",
+        "./test_5/war_1/cli_2.txt",
+    ],
+    [
+        "./test_5/war_2/cli_0.txt",
+        "./test_5/war_2/cli_1.txt",
+        "./test_5/war_2/cli_2.txt",
+    ],
 ]
-labels = ["Wariant 1", "Wariant 2", "Wariant 3", "Wariant 4"]
+labels = ["Wariant 1", "Wariant 2", "Wariant 3", "Wariant 4", "Zadanie 5 1 aktywne oczekiwanie", "Zadanie 5 wszystkie aktywne oczekiwanie"]
 label = 0
 
 for data_series in files:
