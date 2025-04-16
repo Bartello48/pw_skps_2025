@@ -9,3 +9,9 @@ b pod koniec whila
 //     pthread_cond_wait(&rbuf->cvar,&rbuf->cvar_lock);
 // }
 
+# cw 3 
+wartosci:
+1mln
+1mln
+1.5mln
+2mln
