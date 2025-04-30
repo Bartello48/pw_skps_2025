@@ -28,8 +28,6 @@ int main() {
 
 
     lcd_init(i2c_fd);
-    lcd_printf(i2c_fd, "TEST", 5, 0, 0);
-    sleep(10);
 
     while (1) {
         if (ioctl(i2c_fd, I2C_SLAVE, ADC_ADDR) < 0) {
@@ -40,15 +38,31 @@ int main() {
         uint8_t config = 0b10010000; 
         write(i2c_fd, &config, 1);
 
-        usleep(70000); 
+        do
+        {
+            read(i2c_fd, buf, 2);
+            printf("Data not ready for ADC 1\n");
+        } while (buf[0] >> 7 != 0);
+         
 
-        read(i2c_fd, buf, 2);
-        int16_t value1 = (buf[0] << 8) | buf[1];
+        // read(i2c_fd, buf, 2);
+        buf[0] = (buf[0] & 0b00001111) << 4;
+        buf[1] = (buf[1] & 0b00001111) << 4;
+        buf[2] = (buf[2] & 0b00001111) << 4;
+        buf[3] = (buf[3] & 0b00001111) << 4;
 
-        config = 0b11010000; 
+
+
+        int16_t value1 = buf[0] << 12 | buf[1] << 8 | buf[2] <<4 | buf[3];
+
+        config = 0b10110000; 
         write(i2c_fd, &config, 1);
-        usleep(70000);
-        read(i2c_fd, buf, 2);
+        do
+        {
+            read(i2c_fd, buf, 2);
+            printf("Data not ready for ADC 2\n");
+        } while (buf[0] >> 7 != 0);
+        // read(i2c_fd, buf, 2);
         int16_t value2 = (buf[0] << 8) | buf[1];
 
         printf("ADC1: %d, ADC2: %d\n", value1, value2);
@@ -62,9 +76,9 @@ int main() {
         
         char str[9];
         sprintf(str, "ADC1: %d", value1);
-        lcd_printf(i2c_fd, str, sizeof(str)/sizeof(char), 0, 0);
-        sprintf(str, "ADC1: %d", value2);
-        lcd_printf(i2c_fd, str, sizeof(str)/sizeof(char), 1, 0);
+        lcd_printf(i2c_fd, str, strlen(str), 0, 0);
+        sprintf(str, "ADC2: %d", value2);
+        lcd_printf(i2c_fd, str, strlen(str), 1, 0);
 
 
         sleep(1);

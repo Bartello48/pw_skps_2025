@@ -7,6 +7,7 @@
 #define LCD_ENABLE 0b00000100
 #define LCD_COMMAND 0
 #define LCD_DATA 1
+#define space 32
 
 void lcd_write_byte(int lcd_fd, uint8_t bits, uint8_t mode) {
     uint8_t high = (bits & 0xF0) | LCD_BACKLIGHT | mode;
@@ -50,7 +51,7 @@ void clear_line(int lcd_fd, int size, int row)
     lcd_set_cursor(lcd_fd, row, 0);
     for (int i = 0; i < size; i++)
     {
-        lcd_send_data(lcd_fd, (uint8_t)" ");
+        lcd_send_data(lcd_fd, space);
         lcd_set_cursor(lcd_fd, row, i+1);
     }
 }
