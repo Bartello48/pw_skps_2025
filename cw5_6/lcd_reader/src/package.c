@@ -35,7 +35,6 @@ int main() {
             exit(1);
         }
 
-        // 0b10000000
         uint8_t config = 0b10001000; 
         write(i2c_fd, &config, 1);
         usleep(70000);
@@ -46,7 +45,6 @@ int main() {
         }
         int16_t value1 = buf[1] << 8 | buf[2];
 
-        // 0b10100000
         config = 0b10101000; 
         write(i2c_fd, &config, 1);
         usleep(70000);
