@@ -14,7 +14,7 @@
 
 int main() {
     int i2c_fd;
-    uint8_t buf[4];
+    uint8_t buf[3];
     
     if ((i2c_fd = open(I2C_DEV, O_RDWR)) < 0) {
         perror("open");
@@ -38,27 +38,23 @@ int main() {
         // 0b10000000
         uint8_t config = 0b10001000; 
         write(i2c_fd, &config, 1);
-
-        do
+        usleep(70000);
+        read(i2c_fd, buf, 3);
+        if (buf[0]& 0b10000000 == 0)
         {
-            read(i2c_fd, buf, 2);
-            printf("Data not ready for ADC 1\n");
-        } while (buf[0] &0b10000000 != 0);
-         
-
-
-
+            printf("read error\n");
+        }
         int16_t value1 = buf[1] << 8 | buf[2];
 
         // 0b10100000
         config = 0b10101000; 
         write(i2c_fd, &config, 1);
-        do
+        usleep(70000);
+        read(i2c_fd, buf, 3);
+        if (buf[0]& 0b10000000 == 0)
         {
-            read(i2c_fd, buf, 2);
-            printf("Data not ready for ADC 2\n");
-        } while (buf[0] &0b10000000 != 0);
-        // read(i2c_fd, buf, 2);
+            printf("read error\n");
+        }
         int16_t value2 = buf[1] << 8 | buf[2];
 
         printf("ADC1: %d, ADC2: %d\n", value1, value2);
@@ -77,7 +73,7 @@ int main() {
         lcd_printf(i2c_fd, str, strlen(str), 1, 0);
 
 
-        sleep(1);
+        usleep(100000);
     }
 
     close(i2c_fd);
